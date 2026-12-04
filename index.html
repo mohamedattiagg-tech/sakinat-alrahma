@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071c18">
+  <meta name="description" content="سكينة الرحمن: رفيقك للقرآن والصلاة والذكر وحفظ كتاب الله.">
+  <title>سكينة الرحمن | SAKINAT ALRAHMAN</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="apple-touch-icon" href="logo.webp">
+  <link rel="stylesheet" href="style.css?v=20261204-qibla-glow-2">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="سكينة الرحمن">
+      <span class="brand-mark"><img src="logo.webp" alt="شعار سكينة الرحمن"></span>
+      <span class="brand-copy"><b>سكينة الرحمن</b><small>SAKINAT ALRAHMAN · رفيقك للعبادة</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn" id="shareBtn" title="مشاركة التطبيق" aria-label="مشاركة التطبيق">↗</button>
+      <button class="icon-btn" id="themeBtn" title="تغيير المظهر" aria-label="تغيير المظهر">☀</button>
+      <button class="location-pill" id="languageToggle" type="button">🌐 <span>لغة التطبيق</span></button>
+      <button class="location-pill" id="locationBtn" type="button">📍 <span>تحديث الموقع</span></button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="signature"><strong>سُبْحَانَ اللَّهِ</strong><span>SUBHAN ALLAH</span></div>
+      <div class="eyebrow">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <h1>اجعل صلاتك <em>نور يومك</em></h1>
+      <p>قبلتك ومواقيت صلاتك ووردك اليومي في مكان واحد.</p>
+      <div class="location-line" id="locationText">جارٍ تحديد موقعك...</div>
+      <section id="languagePanel" class="language-panel" hidden aria-label="اختيار لغة التطبيق">
+        <label for="languageSearch">🌐 ابحث عن اللغة</label>
+        <input id="languageSearch" class="language-search" type="search" placeholder="اكتب اسم اللغة للعثور عليها..." autocomplete="off" aria-controls="languageOptions">
+        <p id="languageStatus" class="language-status" aria-live="polite">جارٍ تحميل قائمة اللغات عند فتحها...</p>
+        <div id="languageOptions" class="language-options" role="listbox" aria-label="اللغات المتاحة"></div>
+        <div id="google_translate_element" class="google-translate-engine" aria-hidden="true"></div>
+        <small>تُترجم واجهة التطبيق فقط؛ نص المصحف يبقى كما هو باللغة العربية.</small>
+      </section>
+    </section>
+
+    <section class="next-card panel">
+      <div class="next-top"><span>🕌 الصلاة القادمة</span><span class="live"><i></i> متابعة مباشرة</span></div>
+      <div class="next-name" id="nextPrayerName">جارٍ التحميل...</div>
+      <div class="countdown" id="countdown">--:--:--</div>
+      <div class="next-sub" id="nextPrayerDate">نحسب الوقت المتبقي</div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="progress-meta"><span>الوقت حتى الصلاة القادمة</span><b id="progressPercent">—</b></div>
+    </section>
+
+    <nav class="tabs" aria-label="أقسام التطبيق">
+      <button class="tab active" data-page="qibla">🧭 القبلة</button>
+      <button class="tab" data-page="prayers">🕰️ الصلاة</button>
+      <button class="tab" data-page="quran">📖 القرآن</button>
+      <button class="tab" data-page="hifz">📝 الحفظ</button>
+      <button class="tab" data-page="adhkar">✨ الأذكار</button>
+      <button class="tab" data-page="tasbih">📿 المسبحة</button>
+      <button class="tab" data-page="recite">🎯 التصحيح</button>
+      <button class="tab" data-page="settings">⚙️ الإعدادات</button>
+    </nav>
+
+    <section class="page active" id="page-qibla">
+      <div class="panel section-panel">
+        <div class="section-title"><div><span class="kicker">اتجاه بيت الله الحرام</span><h2>بوصلة القبلة</h2></div></div>
+        <div class="compass-wrap">
+          <div class="compass">
+            <div class="compass-rose" id="compassRose">
+              <div class="ticks"></div>
+              <span class="dir n">N</span><span class="dir e">E</span><span class="dir s">S</span><span class="dir w">W</span>
+            </div>
+            <div class="needle" id="needle"><span class="needle-tip"></span><span class="needle-tail"></span></div>
+            <div class="needle-hub">🕋</div>
+          </div>
+        </div>
+        <div class="compass-status-line"><span class="chip" id="compassStatus">جارٍ تجهيز البوصلة...</span></div>
+        <div class="stats-grid">
+          <div class="stat"><small>زاوية القبلة من الشمال الحقيقي</small><b id="qiblaAngle">—°</b></div>
+          <div class="stat"><small>الاتجاه</small><b id="qiblaDirection">—</b></div>
+          <div class="stat"><small>المسافة إلى مكة</small><b id="qiblaDistance">—</b></div>
+        </div>
+        <p id="compassPermissionHint" class="note">يُحدَّد موقعك تلقائيًا عند فتح التطبيق، وتبدأ البوصلة تلقائيًا. في بعض هواتف iPhone يشترط Safari أول لمسة للسماح بمستشعر الاتجاه؛ سيُطلب الإذن تلقائيًا عند أول لمسة بعد تحديد الموقع.</p>
+        <button class="secondary-btn full" id="showMapBtn" type="button">🗺️ عرض خريطة موقعك</button>
+        <div id="qiblaMapWrap" class="qibla-map-wrap" hidden><iframe id="qiblaMap" title="خريطة موقعك" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
+        <p class="note">يُحسب اتجاه القبلة من موقع GPS الدقيق، مع تصحيح الشمال المغناطيسي بنموذج WMM2025. ضع الهاتف أفقيًا وحرّكه على شكل رقم 8 للمعايرة، وابتعد عن المعادن والمغناطيس. عند ضعف الموقع أو الحساس لن يعرض التطبيق تأكيدًا زائفًا.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-prayers">
+      <div class="panel section-panel">
+        <div class="section-title"><div><span class="kicker">مواعيد اليوم</span><h2>مواقيت الصلاة</h2></div><span class="chip" id="todayDate">اليوم</span></div>
+        <div class="prayer-list" id="prayerList"><div class="empty">جارٍ تحميل المواقيت...</div></div>
+        <p class="note">المواقيت محسوبة حسب طريقة الحساب المختارة في الإعدادات. قد تختلف دقائق قليلة عن التقويم المحلي المعتمد.</p>
+      </div>
+      <div class="panel section-panel">
+        <div class="section-title"><div><span class="kicker">التذكير بالصلاة</span><h2>تنبيهات الصلاة</h2></div><span class="chip">اختياري</span></div>
+        <label class="switch-row"><span><b>إشعارات قبل الصلاة</b><small>تنبيه قبل الصلاة بـ 10 دقائق (يتطلب تفعيل خدمة الإشعارات بعد النشر)</small></span><input type="checkbox" id="notificationsToggle"></label>
+        <button class="secondary-btn full" id="testNotificationBtn">اختبار الإشعار</button>
+        <p class="note">يمكن اختبار الإشعار الآن. وصول تنبيهات الصلاة والتطبيق مغلق يتطلب نشر التطبيق على HTTPS وربطه بخدمة إرسال وجدولة على الخادم.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-quran">
+      <div class="panel section-panel mushaf-app">
+        <div class="mushaf-brand"><span class="mushaf-brand-logo"><img src="logo.webp" alt=""></span><div><h2>مصحف القرآن الكريم</h2><small>استماع • بحث • متابعة التلاوة</small></div></div>
+        <div class="mushaf-search">
+          <input id="quranSearch" type="search" placeholder="ابحث عن آية أو كلمة في القرآن الكريم..." autocomplete="off" aria-label="بحث في آيات القرآن">
+          <button id="clearQuranSearch" type="button" aria-label="مسح البحث">✕</button>
+        </div>
+        <div id="quranSearchResults" class="quran-search-results" hidden></div>
+        <button class="read-with-sheikh" id="readWithSheikhBtn" type="button">▶ اقرأ مع الشيخ</button>
+        <div class="mushaf-pickers">
+          <div class="mushaf-picker" id="reciterPicker">
+            <label for="reciterPickerToggle">🎙️ اختيار القارئ / الشيخ</label>
+            <div class="mushaf-picker-control">
+              <button id="reciterPickerToggle" class="mushaf-picker-trigger" type="button" aria-expanded="false" aria-controls="reciterPickerMenu">
+                <span id="reciterPickerLabel">جاري تحميل قائمة الشيوخ...</span><span class="mushaf-picker-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="reciterPickerMenu" class="mushaf-picker-menu" hidden>
+                <input id="reciterSearch" class="mushaf-picker-search" type="search" placeholder="ابحث عن القارئ" autocomplete="off" aria-label="ابحث عن القارئ" aria-controls="reciterSearchResults" aria-autocomplete="list">
+                <div id="reciterSearchResults" class="mushaf-picker-results" role="list" hidden aria-live="polite"></div>
+              </div>
+            </div>
+            <select id="reciterSelect" hidden tabindex="-1" aria-hidden="true"><option value="">جاري تحميل قائمة الشيوخ...</option></select>
+          </div>
+          <div class="mushaf-picker" id="surahPicker">
+            <label for="surahPickerToggle">📖 اختيار السورة</label>
+            <div class="mushaf-picker-control">
+              <button id="surahPickerToggle" class="mushaf-picker-trigger" type="button" aria-expanded="false" aria-controls="surahPickerMenu">
+                <span id="surahPickerLabel">جاري تحميل السور...</span><span class="mushaf-picker-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="surahPickerMenu" class="mushaf-picker-menu" hidden>
+                <input id="surahSearch" class="mushaf-picker-search" type="search" placeholder="ابحث عن السورة" autocomplete="off" aria-label="ابحث عن السورة" aria-controls="surahSearchResults" aria-autocomplete="list">
+                <div id="surahSearchResults" class="mushaf-picker-results" role="list" hidden aria-live="polite"></div>
+              </div>
+            </div>
+            <select id="surahSelect" hidden tabindex="-1" aria-hidden="true"><option value="">جاري تحميل السور...</option></select>
+          </div>
+        </div>
+        <div class="reciter-search-row"><span>🎙️ <b id="reciterCount">تحميل القراء...</b></span></div>
+        <label class="mushaf-read-label">الرواية / المصحف<select id="moshafSelect"><option value="">اختر القارئ أولاً</option></select></label>
+        <div class="reading-status" id="readingStatus">وضع القراءة مع الشيخ متوقف</div>
+        <div class="recite-check-box" id="reciteCheckBox">
+          <button class="secondary-btn full" id="reciteCheckBtn" type="button">🎤 ابدأ التسميع للآية المحددة</button>
+          <div class="recite-feedback" id="reciteFeedback" hidden></div>
+        </div>
+        <p class="reading-help">يظلل الآية المحددة أثناء القراءة، ويمكن تشغيل التمرير التلقائي وتكرار الآية الحالية</p>
+        <div class="reading-options">
+          <label><input type="checkbox" id="autoScrollAyah" checked> تمرير تلقائي للآية</label>
+          <label><input type="checkbox" id="repeatCurrentAyah"> تكرار الآية الحالية</label>
+        </div>
+        <div class="mushaf-toolbar"><span id="mushafSurahMeta">اختر سورة لبدء القراءة</span><span id="mushafPageMeta">—</span></div>
+        <div class="quran-content mushaf-pages notranslate" translate="no" id="quranContent"><div class="empty">اختر سورة أو ابحث عن كلمة في القرآن الكريم.</div></div>
+        <div class="mushaf-audio">
+          <div class="audio-now" id="audioNowPlaying">اختر قارئًا وسورة</div>
+          <audio id="quranAudio" controls preload="none"></audio>
+          <div class="audio-actions"><button id="prevSurahBtn" type="button" title="السورة السابقة">⏮</button><button id="playPauseQuranBtn" type="button" title="تشغيل أو إيقاف">▶</button><button id="nextSurahBtn" type="button" title="السورة التالية">⏭</button><label>السرعة <select id="quranSpeed"><option value="0.75">0.75×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label></div>
+        </div>
+        <p class="note">النص بالرسم العثماني من خدمة القرآن الكريم، وقائمة القراء والتلاوات من MP3Quran. يلزم الإنترنت لتحميل المصحف والتلاوات.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-hifz">
+      <div class="panel section-panel hifz-panel">
+        <div class="section-title"><div><span class="kicker">خطوة ثابتة كل يوم</span><h2>جدول حفظ القرآن</h2></div><span class="chip">حفظك يتسجل تلقائيًا</span></div>
+        <p class="hifz-intro">أنشئ خطة تناسب وقتك وقدرتك. عدّل المقدار في أي وقت، وعند إنهاء ورد اليوم اضغط «أتممت ورد اليوم» ليُحفظ إنجازك على هذا الجهاز.</p>
+        <div class="hifz-plan-grid">
+          <label>اسم الخطة<input id="hifzPlanName" type="text" maxlength="50" placeholder="مثلاً: حفظ جزء عمّ"></label>
+          <label>مقدار الحفظ اليومي<input id="hifzDailyAmount" type="number" min="1" max="100" value="5"></label>
+          <label>وحدة الحفظ<select id="hifzUnit"><option value="ayah">آيات</option><option value="page">صفحات</option><option value="quarter">أرباع</option></select></label>
+          <label>أيام الحفظ أسبوعيًا<select id="hifzDays"><option value="7">كل أيام الأسبوع</option><option value="6">6 أيام</option><option value="5">5 أيام</option><option value="4">4 أيام</option><option value="3">3 أيام</option><option value="2">يومان</option><option value="1">يوم واحد</option></select></label>
+        </div>
+        <label class="hifz-notes-label">ملاحظات خطتك (اختياري)<textarea id="hifzNotes" rows="2" placeholder="اكتب السور أو الجزء الذي تريد البدء منه..."></textarea></label>
+        <button class="secondary-btn full" id="saveHifzPlanBtn" type="button">حفظ وتحديث خطة الحفظ</button>
+        <div class="hifz-today-card">
+          <span class="kicker">إنجاز اليوم</span>
+          <h3 id="hifzTodayTitle">ورد الحفظ اليومي</h3>
+          <p id="hifzTodayTask">احفظ 5 آيات اليوم</p>
+          <div class="hifz-progress"><span id="hifzProgressFill"></span></div>
+          <div class="hifz-stats"><span>أيام الإنجاز: <b id="hifzCompletedDays">0</b></span><span>آخر إنجاز: <b id="hifzLastDone">لم تبدأ بعد</b></span></div>
+          <button class="primary-btn full" id="completeHifzBtn" type="button">✓ أتممت ورد اليوم</button>
+          <p class="hifz-saved-note" id="hifzSavedNote">يُحفظ الإنجاز تلقائيًا على جهازك.</p>
+        </div>
+        <h3 class="hifz-week-heading">متابعة أيام الأسبوع</h3>
+        <div class="hifz-week-grid" id="hifzWeekGrid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-adhkar">
+      <div class="panel section-panel">
+        <div class="section-title"><div><span class="kicker">حصنك اليومي</span><h2>الأذكار</h2></div><span class="chip">ذكر الله طمأنينة</span></div>
+        <div class="filter-row">
+          <button class="filter active" data-adhkar="morning">أذكار الصباح</button>
+          <button class="filter" data-adhkar="evening">أذكار المساء</button>
+        </div>
+        <div id="adhkarList" class="adhkar-list"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-tasbih">
+      <div class="panel section-panel tasbih-panel">
+        <div class="section-title"><div><span class="kicker">اذكر الله بقلب حاضر</span><h2>المسبحة الإلكترونية</h2></div><span class="chip">عدادك محفوظ</span></div>
+        <select id="dhikrSelect" class="dhikr-select" aria-label="اختر الذكر">
+          <option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>أستغفر الله</option><option>لا إله إلا الله</option><option>اللهم صل وسلم على نبينا محمد</option>
+        </select>
+        <div class="tasbih-count" id="tasbihCount">0</div>
+        <div class="tasbih-label" id="tasbihLabel">سبحان الله</div>
+        <button class="tasbih-button" id="tasbihButton" aria-label="زيادة التسبيح">سبّح</button>
+        <div class="tasbih-actions"><button class="secondary-btn" id="resetTasbihBtn" type="button">إعادة العداد</button><span>هدف مقترح: 33</span></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-recite">
+      <div class="panel section-panel">
+        <div class="section-title">
+          <div><span class="kicker">تسميع ومراجعة بالتجويد</span><h2>خانة تصحيح التجويد</h2></div>
+          <span class="chip" id="reciteModeBadge">تجويد فقط</span>
+        </div>
+        <div class="controls-grid">
+          <label><span>السورة</span>
+            <select id="reciteSurahSelect"><option value="">اختر السورة</option></select>
+          </label>
+          <label><span>من الآية</span>
+            <select id="reciteFromAyah"><option value="1">1</option></select>
+          </label>
+          <label><span>إلى الآية</span>
+            <select id="reciteToAyah"><option value="1">1</option></select>
+          </label>
+        </div>
+        <div class="recite-range-preview" id="reciteRangePreview">اختر السورة ونطاق الآيات (من آية إلى آية) لعرض النص والبدء بتسميع التجويد.</div>
+
+        <div class="recite-pane" id="tajweedOnlyPane">
+          <div class="recite-pane-head">
+            <b>✨ تصحيح التلاوة والتجويد</b>
+            <small>يصحّح الكلمات والحروف ويوضّح أحكام المدود والحركات (مثل 2 / 4 / 5 حركات) والغنة والتنوين</small>
+          </div>
+          <div class="quran-controls" style="margin-bottom:10px">
+            <button class="primary-btn" id="tajweedOnlyStartBtn" type="button" style="flex:2">🎤 ابدأ التسميع بالتجويد</button>
+            <button class="secondary-btn" id="tajweedOnlyInspectBtn" type="button" style="flex:1">🔍 كشف أحكام النطاق</button>
+          </div>
+          <div class="tajweed-notes-box" id="tajweedRangeBox" hidden></div>
+          <div class="recite-feedback" id="tajweedOnlyFeedback" hidden></div>
+        </div>
+
+        <p class="note">يعتمد التسميع الصوتي على دعم الجهاز/المتصفح وإذن الميكروفون وتشغيله والاتصال بالإنترنت، كما أن القياس الصوتي للأزمنة والحركات تقريبي وقد يحتاج لمراجعة السمع أو التجويد المشافه.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="panel section-panel">
+        <div class="section-title"><div><span class="kicker">خصص تجربتك</span><h2>إعدادات التطبيق</h2></div></div>
+        <label class="setting-row"><span><b>طريقة حساب مواقيت الصلاة</b><small>اختر الطريقة المعتمدة في بلدك</small></span>
+          <select id="methodSelect">
+            <option value="5">الهيئة المصرية العامة للمساحة</option>
+            <option value="4">أم القرى - مكة المكرمة</option>
+            <option value="3">رابطة العالم الإسلامي</option>
+            <option value="2">الجمعية الإسلامية لأمريكا الشمالية</option>
+            <option value="1">جامعة العلوم الإسلامية - كراتشي</option>
+          </select>
+        </label>
+        <label class="setting-row"><span><b>المظهر</b><small>فاتح أو داكن</small></span><select id="themeSelect"><option value="dark">داكن</option><option value="light">فاتح</option></select></label>
+        <label class="setting-row"><span><b>تشغيل الأذان تلقائيًا</b><small>تشغيل الأذان عند دخول وقت كل صلاة حسب موقعك ومواقيت الصلاة</small></span><input type="checkbox" id="adhanAutoToggle" checked></label>
+        <label class="setting-row"><span><b>صوت الأذان</b><small>الاختيار الأساسي: أذان القارئ إسلام صبحي (ملف محلي داخل التطبيق)</small></span>
+          <select id="adhanSoundSelect">
+            <option value="audio/islam-sobhi.mp3" selected>إسلام صبحي</option>
+            <option value="custom">ملف صوتي مختار من الجهاز</option>
+          </select>
+        </label>
+        <label class="setting-row" id="customAdhanFileRow" hidden><span><b>تحميل صوت للأذان التلقائي</b><small>اختر ملفًا صوتيًا من جهازك لتشغيله مع الأذان التلقائي عند بقاء الصفحة مفتوحة</small></span><input type="file" id="adhanFile" accept="audio/*"></label>
+        <button class="secondary-btn full" id="previewAdhanBtn" type="button">تجربة الصوت المختار</button>
+        <p class="note">يُحفظ تفعيل الأذان والصوت المختار تلقائيًا. تشغيل الصوت تلقائيًا في الويب يخضع لقيود المتصفح، وعند تغليف التطبيق إلى APK يلزم تفعيل أذونات الإشعارات والمنبّه الدقيق (Exact Alarm) واختبار العمل في الخلفية فعليًا على الجهاز.</p>
+        <audio id="adhanAudio" preload="auto" src="audio/islam-sobhi.mp3"></audio>
+        <div class="setting-row"><span><b>موقعك الحالي</b><small id="coordinatesText">لم يتم تحديد الموقع</small></span><button class="secondary-btn" id="refreshLocationBtn">تحديث</button></div>
+        <button class="danger-btn full" id="clearDataBtn">مسح بيانات المسبحة والإعدادات المحلية</button>
+      </div>
+    </section>
+
+    <section class="verse panel">
+      <div class="verse-symbol">✦</div>
+      <p>﴿ إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا ﴾</p>
+      <small>سورة النساء - الآية 103</small>
+    </section>
+  </main>
+
+  <footer><span class="brand-mark"><img src="logo.webp" alt="شعار سكينة الرحمن"></span><b>سكينة الرحمن</b><small>SAKINAT ALRAHMAN · اللهم اجعل القرآن ربيع قلوبنا</small><small>اللهم احفظنا من بين أيدينا ومن خلفنا، وعن أيماننا وعن شمائلنا، ومن فوقنا، ولا تنسوا الدعاء لوالدينا</small><small>© 2026</small></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script src="script.js?v=20261204-qibla-glow-2"></script>
+</body>
+</html>

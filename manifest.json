@@ -1,0 +1,26 @@
+{
+  "name": "سكينة الرحمن | SAKINAT ALRAHMAN",
+  "short_name": "سكينة الرحمن",
+  "description": "رفيقك للقرآن والصلاة والذكر والحفظ اليومي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071c18",
+  "theme_color": "#071c18",
+  "icons": [
+    {
+      "src": "logo.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

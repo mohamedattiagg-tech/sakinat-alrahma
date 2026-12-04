@@ -1,0 +1,22 @@
+القبلة الصحيحة — تجهيز الإشعارات (نسخة أولية)
+
+الملفات:
+- index-notifications.html: نسخة HTML معدلة لإضافة OneSignal Web SDK.
+- script-notifications.js: نسخة JavaScript معدلة لطلب الإذن وإظهار إشعار الاختبار والاشتراك في OneSignal بعد ضبط App ID.
+- sw-notifications.js: نسخة Service Worker معدلة مع الحفاظ على كاش التطبيق وعدم حذف كاش الخدمات الأخرى.
+- OneSignalSDKWorker.js: عامل الخدمة الخاص بـ OneSignal ويحمّل عامل الخدمة الحالي للتخزين المؤقت.
+
+قبل الاستخدام:
+1) أنشئ تطبيق Web Push في OneSignal وخذ App ID.
+2) في script-notifications.js استبدل PUT-YOUR-ONESIGNAL-APP-ID-HERE بمعرّف التطبيق الحقيقي.
+3) أعد تسمية index-notifications.html إلى index.html، وscript-notifications.js إلى script.js، وsw-notifications.js إلى sw.js.
+4) ضع OneSignalSDKWorker.js بجانب index.html على جذر الموقع.
+5) احتفظ بملفات style.css وmanifest.json وicon.svg الأصلية في نفس المجلد.
+6) اختبر عبر HTTPS بعد النشر (أو localhost للتطوير). فتح index.html مباشرة عبر file:// لا يدعم Push.
+
+مهم جدًا:
+- هذه التعديلات تجهّز اشتراك Web Push وإظهار الإشعارات التي ترسلها OneSignal.
+- لا يوجد App ID لأن الحساب لم يُنشأ بعد.
+- هذه النسخة لا تجدول مواقيت الصلاة على الخادم تلقائيًا بعد إغلاق التطبيق. ذلك يحتاج إعداد جدولة/خادم يرسل Push في مواقيت المستخدم، ولا يمكن إنجازه من JavaScript وحده.
+- صوت الأذان الكامل لا يمكن ضمان تشغيله تلقائيًا في الخلفية، خصوصًا على iPhone.
+- لم يتم تضمين style.css وicon.svg لأنهما لم يكونا ضمن الملفات المرفوعة في هذه المحادثة؛ استخدم نسختيك الأصليتين كما هما.
